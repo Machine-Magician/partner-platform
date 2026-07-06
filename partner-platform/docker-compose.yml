@@ -1,0 +1,28 @@
+services:
+  platform-core:
+    build: .
+    container_name: platform-core-dev
+    network_mode: host
+    volumes:
+      - ./core:/app/core
+      - ./.env:/app/.env
+      - ./data:/app/data
+      - ./web:/app/web
+    dns:
+      - 8.8.8.8
+      - 77.88.8.8
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  bot:
+    build:
+      context: .
+      dockerfile: bot/Dockerfile
+    container_name: platform-bot
+    volumes:
+      - ./bot:/app/bot
+      - ./.env:/app/.env
+    depends_on:
+      - platform-core
+    restart: unless-stopped
